@@ -89,6 +89,7 @@
     arduino.enable = true;
     vlc.enable = true;
     ytdlp.enable = true;
+    learnHarness.enable = true;
     
     mangohud.enable = false;
   };
