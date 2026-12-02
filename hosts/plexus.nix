@@ -56,6 +56,7 @@
     splashtopForRMM.enable = true;
     okular.enable = true;
     teams.enable = true;
+    learnHarness.enable = true;
     
   };
 }
