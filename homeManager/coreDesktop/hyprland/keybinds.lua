@@ -71,6 +71,7 @@ hl.bind(mainMod .. " + ALT + 7", hl.dsp.exec_cmd(jellyfinQuickAdd .. " -AddToPla
 hl.bind(mainMod .. " + ALT + 6", hl.dsp.exec_cmd(jellyfinQuickAdd .. " -AddToPlaylist 'Metal'"))
 hl.bind(mainMod .. " + ALT + 5", hl.dsp.exec_cmd(jellyfinQuickAdd .. " -AddToPlaylist 'Jazz'"))
 hl.bind(mainMod .. " + ALT + 1", hl.dsp.exec_cmd(jellyfinQuickAdd .. " -AddToPlaylist 'Car'"))
+hl.bind(mainMod .. " + ALT + 2", hl.dsp.exec_cmd(jellyfinQuickAdd .. " -AddToPlaylist 'Bass'"))
 hl.bind(mainMod .. " + ALT + BACKSPACE", hl.dsp.exec_cmd(jellyfinQuickAdd .. " -AddToPlaylist 'Delete'"))
 
 --jellyfin remove current track from playlist 
@@ -82,6 +83,7 @@ hl.bind(mainMod .. " + CTRL + ALT + 7", hl.dsp.exec_cmd(jellyfinQuickAdd .. " -R
 hl.bind(mainMod .. " + CTRL + ALT + 6", hl.dsp.exec_cmd(jellyfinQuickAdd .. " -RemoveFromPlaylist 'Metal'"))
 hl.bind(mainMod .. " + CTRL + ALT + 5", hl.dsp.exec_cmd(jellyfinQuickAdd .. " -RemoveFromPlaylist 'Jazz'"))
 hl.bind(mainMod .. " + CTRL + ALT + 1", hl.dsp.exec_cmd(jellyfinQuickAdd .. " -RemoveFromPlaylist 'Car'"))
+hl.bind(mainMod .. " + CTRL + ALT + 2", hl.dsp.exec_cmd(jellyfinQuickAdd .. " -RemoveFromPlaylist 'Bass'"))
 hl.bind(mainMod .. " + CTRL + ALT + BACKSPACE", hl.dsp.exec_cmd(jellyfinQuickAdd .. " -RemoveFromPlaylist 'Delete'"))
 
 -- media control
