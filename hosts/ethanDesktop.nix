@@ -90,6 +90,7 @@
     vlc.enable = true;
     ytdlp.enable = true;
     learnHarness.enable = true;
+    typeBeat.enable = true;
     
     mangohud.enable = false;
   };

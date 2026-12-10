@@ -57,6 +57,12 @@ in {
           IdentityFile = keysWithPasswords;
           IdentitiesOnly = true;
         };
+        "testLaptop" = {
+          HostName = "192.168.68.64";
+          User = "personal";
+          IdentityFile = keysWithPasswords;
+          IdentitiesOnly = true;
+        };
       };
     };
   };
