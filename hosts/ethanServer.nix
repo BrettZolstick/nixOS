@@ -50,6 +50,7 @@
   audiobookshelf.enable = true;
   jellyfin.enable = true;
   headscale.enable = true;
+  caddy.enable = true;
 
   home-manager.users.ethan = {
     cifs-utils.enable = false;
