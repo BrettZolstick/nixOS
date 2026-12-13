@@ -20,12 +20,21 @@
         listen_addr = "127.0.0.1:8080";
         metrics_listen_addr = "127.0.0.1:9090";
         database.type = "sqlite";
-        dns.magic_dns = true;
-        dns.base_domain = "mesh.gabe.soy";
-        dns.override_local_dns = false;
         policy = {
           mode = "file";
           path = ./policy.hujson;
+        };
+        dns = {
+          magic_dns = true;
+          base_domain = "mesh.gabe.soy";
+          override_local_dns = false;
+          extra_records = [
+            {
+              name = "vault.gabe.soy";
+              type = "A";
+              value = "100.64.0.1";
+            }
+          ];
         };
       };
       

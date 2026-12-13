@@ -34,6 +34,7 @@
 
 	// define who can assign tags
 	"tagOwners": {
-		"tag:server": ["group:admins"]
+		"tag:server": ["group:admins"] // personal use only, for things like vaultwarden and ssh
+		"tag:media":  ["group:admins"] // other services hosted on my server that I want to share with friends, like jellyfin
 	},
 }

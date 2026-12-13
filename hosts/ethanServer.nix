@@ -53,6 +53,7 @@
   headscale.enable = true;
   caddy.enable = true;
   tailscale.enable = true;
+  vaultwarden.enable = true;
 
   home-manager.users.ethan = {
     cifs-utils.enable = false;

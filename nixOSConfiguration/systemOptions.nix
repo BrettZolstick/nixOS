@@ -41,6 +41,7 @@
       gtk.enable = false;
       qt.enable = false;
     };
+    enableReleaseChecks = false;
   };
 
   # Enable wooting
