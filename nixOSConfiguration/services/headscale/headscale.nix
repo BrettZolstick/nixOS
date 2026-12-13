@@ -23,7 +23,12 @@
         dns.magic_dns = true;
         dns.base_domain = "mesh.gabe.soy";
         dns.override_local_dns = false;
+        policy = {
+          mode = "file";
+          path = ./policy.hujson;
+        };
       };
+      
     };
     
     
