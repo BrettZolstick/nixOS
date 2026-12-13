@@ -39,6 +39,7 @@
   bluetooth.enable = true;
   webDrivers.enable = true;
   pipewire.enable = true;
+  tailscale.enable = true;
 
   home-manager.users.ethan = {
     aniCli.enable = true;

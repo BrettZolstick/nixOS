@@ -1,5 +1,9 @@
 {
-	"grants": []
+	"grants": [
+		"src": ["ethan@"],
+		"dst": ["tag:server"],
+		"ip": ["tcp:22"] # ssh
+	]
 
 	# define who can assign tags
 	"tagowners": {
