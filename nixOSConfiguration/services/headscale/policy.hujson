@@ -8,22 +8,12 @@
 		{
 			"src": ["group:admins", "group:friends"],
 			"dst": ["tag:media"],
-			"ip":  ["tcp:8096"], // jellyfin
-		},
-		{
-			"src": ["group:admins", "group:friends"],
-			"dst": ["tag:media"],
-			"ip":  ["tcp:3923"], // copyparty
-		},
-		{
-			"src": ["group:admins", "group:friends"],
-			"dst": ["tag:media"],
-			"ip":  ["tcp:8000"], // audiobookshelf
+			"ip":  ["tcp:443"], // caddy -> jellyfin, audiobookshelf, etc
 		},
 		{
 			"src": ["group:admins"],
 			"dst": ["tag:server"],
-			"ip":  ["tcp:433"], // vaultwarden
+			"ip":  ["tcp:443"], // caddy -> vaultwarden
 		},
 	],
 
