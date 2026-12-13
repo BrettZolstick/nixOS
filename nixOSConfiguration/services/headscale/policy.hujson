@@ -7,7 +7,7 @@
 		}
 	],
 
-	# define who can assign tags
+	// define who can assign tags
 	"tagOwners": {
 		"tag:server": ["ethan@"]
 	}
