@@ -16,14 +16,37 @@
 
     services.caddy = {
       enable = true;
-      virtualHosts."headscale.gabe.soy".extraConfig = ''
-        reverse_proxy 127.0.0.1:8080    
-      '';
       package = pkgs.caddy.withPlugins {
         plugins = ["github.com/caddy-dns/cloudflare@v0.2.4"];
         hash = "sha256-rpvV/CHi6aqTqJbMtoSDuOUIENkhOdXwbOiXtOkJEmw=";
       };
       environmentFile = "/etc/secrets/cloudflare/caddy.env";
+
+      virtualHosts = {
+        "headscale.gabe.soy".extraConfig = ''
+          reverse_proxy 127.0.0.1:8080    
+        '';
+
+        "vault.gabe.soy".extraConfig = ''
+          # Obtain a trusted HTTPS certificate using DNS-01.
+          tls {
+            dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+          }
+
+          # Match connections originating from the mesh IPv4 range.
+          @mesh remote_ip 100.64.0.0/10
+
+          # Forward mesh connections to Vaultwarden.
+          handle @mesh {
+            reverse_proxy 127.0.0.1:8222
+          }
+
+          # Reject all other connections.
+          handle {
+            respond "Forbidden" 403
+          }    
+        '';
+      };
     };
 
     networking.firewall.allowedTCPPorts = [ 80 443 ];
