@@ -51,6 +51,7 @@
   jellyfin.enable = true;
   headscale.enable = true;
   caddy.enable = true;
+  tailscale.enable = true;
 
   home-manager.users.ethan = {
     cifs-utils.enable = false;
