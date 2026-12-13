@@ -62,6 +62,12 @@
     swaync.enable = false;
     waybar.enable = false;
     wofi.enable = false;
+    stylix.targets={
+      gnome.enable = false;
+      gnome-text-editor.enable = false;
+      eog.enable = false;
+      gtk.enable = false;
+    };
 
     kitty.enable = true;
     starship.enable = true;
