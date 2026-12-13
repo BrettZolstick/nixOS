@@ -6,24 +6,24 @@
 			"ip":  ["tcp:22"],   // ssh
 		},
 		{
-			"src": ["group:admins"],
-			"dst": ["tag:server"],
+			"src": ["group:admins", "group:friends"],
+			"dst": ["tag:media"],
 			"ip":  ["tcp:8096"], // jellyfin
 		},
 		{
-			"src": ["group:admins"],
-			"dst": ["tag:server"],
+			"src": ["group:admins", "group:friends"],
+			"dst": ["tag:media"],
 			"ip":  ["tcp:3923"], // copyparty
 		},
 		{
-			"src": ["group:admins"],
-			"dst": ["tag:server"],
+			"src": ["group:admins", "group:friends"],
+			"dst": ["tag:media"],
 			"ip":  ["tcp:8000"], // audiobookshelf
 		},
 		{
 			"src": ["group:admins"],
 			"dst": ["tag:server"],
-			"ip":  ["tcp:8222"], // vaultwarden
+			"ip":  ["tcp:433"], // vaultwarden
 		},
 	],
 
@@ -34,7 +34,7 @@
 
 	// define who can assign tags
 	"tagOwners": {
-		"tag:server": ["group:admins"] // personal use only, for things like vaultwarden and ssh
-		"tag:media":  ["group:admins"] // other services hosted on my server that I want to share with friends, like jellyfin
+		"tag:server": ["group:admins"], // personal use only, for things like vaultwarden and ssh
+		"tag:media":  ["group:admins"], // other services hosted on my server that I want to share with friends, like jellyfin
 	},
 }
