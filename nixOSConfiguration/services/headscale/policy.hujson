@@ -1,14 +1,39 @@
 {
 	"grants": [
 		{
-			"src": ["ethan@"],
+			"src": ["group:admins"],
 			"dst": ["tag:server"],
-			"ip": ["tcp:22"] // ssh
-		}
+			"ip":  ["tcp:22"],   // ssh
+		},
+		{
+			"src": ["group:admins"],
+			"dst": ["tag:server"],
+			"ip":  ["tcp:8096"], // jellyfin
+		},
+		{
+			"src": ["group:admins"],
+			"dst": ["tag:server"],
+			"ip":  ["tcp:3923"], // copyparty
+		},
+		{
+			"src": ["group:admins"],
+			"dst": ["tag:server"],
+			"ip":  ["tcp:8000"], // audiobookshelf
+		},
+		{
+			"src": ["group:admins"],
+			"dst": ["tag:server"],
+			"ip":  ["tcp:8222"], // vaultwarden
+		},
 	],
+
+	"groups": {
+		"group:admins": ["ethan@"],
+		"group:friends": []
+	},
 
 	// define who can assign tags
 	"tagOwners": {
-		"tag:server": ["ethan@"]
-	}
+		"tag:server": ["group:admins"]
+	},
 }
