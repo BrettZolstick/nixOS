@@ -1,6 +1,5 @@
 {
   lib,
-  pkgs,
   ...
 }: {
   imports =
@@ -50,7 +49,7 @@
   updateAsinReference.enable = true;
   audiobookshelf.enable = true;
   jellyfin.enable = true;
-  
+  headscale.enable = true;
 
   home-manager.users.ethan = {
     cifs-utils.enable = false;
