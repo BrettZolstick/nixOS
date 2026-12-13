@@ -37,6 +37,7 @@
   ly.enable = false;
   mullvad.enable = false;
   pipewire.enable = false;
+  pipewireCustom.enable = false;
   steam.enable = false;
   nerdFontsJetBrainsMono.enable = false;
 
