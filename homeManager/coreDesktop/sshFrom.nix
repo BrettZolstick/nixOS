@@ -35,6 +35,15 @@ in {
           IdentityFile = keysWithPasswords;
           IdentitiesOnly = true;
         };
+        "ethanServerTailscaleTest" = {
+          HostName = "100.64.0.1";
+          Port = 22;
+          # HostName = "192.168.68.67";
+          # Port = 22;
+          User = "ethan";
+          IdentityFile = keysWithPasswords;
+          IdentitiesOnly = true;
+        };
         "ethanDesktop" = {
           HostName = "ethan.cookiegroup.net";
           # HostName = "192.168.68.53";
