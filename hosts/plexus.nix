@@ -57,6 +57,8 @@
     okular.enable = true;
     teams.enable = true;
     learnHarness.enable = true;
+    taaaYukuRadar.enable = true;
+    supercell-wx.enable = true;
     
   };
 }

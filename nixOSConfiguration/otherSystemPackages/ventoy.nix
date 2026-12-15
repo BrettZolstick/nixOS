@@ -15,6 +15,6 @@
     # Actual content of the module goes here:
     environment.systemPackages = with pkgs; [ventoy-full-qt];
 
-    nixpkgs.config.permittedInsecurePackages = ["ventoy-qt5-1.1.17"];
+    nixpkgs.config.permittedInsecurePackages = ["ventoy-qt5-1.1.18"];
   };
 }
