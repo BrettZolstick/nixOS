@@ -42,6 +42,7 @@
   pipewire.enable = true;
   ventoy.enable = true;
   gnomeDiskUtility.enable = true;
+  skinCutter.enable = true;
 
   home-manager.users.ethan = {
     firefox.enable = true;

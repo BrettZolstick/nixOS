@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#132925">
+<title>Skin cutter</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!--CSS-->
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-select" viewBox="0 0 24 24"><path d="M5 3.5l13 7.2-5.6 1.7-2.3 5.6z"/></symbol>
+  <symbol id="i-pick" viewBox="0 0 24 24"><path d="M4 9V5.5A1.5 1.5 0 015.5 4H9M15 4h3.5A1.5 1.5 0 0120 5.5V9M20 15v3.5a1.5 1.5 0 01-1.5 1.5H15M9 20H5.5A1.5 1.5 0 014 18.5V15"/><circle cx="12" cy="12" r="1.6" class="fill"/></symbol>
+  <symbol id="i-rect" viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="12" rx="3"/></symbol>
+  <symbol id="i-poly" viewBox="0 0 24 24"><path d="M5 19L4 8.5 11.5 4 20 8.5 17.5 19z"/><circle cx="5" cy="19" r="1.4" class="fill"/><circle cx="11.5" cy="4" r="1.4" class="fill"/><circle cx="20" cy="8.5" r="1.4" class="fill"/></symbol>
+  <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 12h7.5"/></symbol>
+  <symbol id="i-magnet" viewBox="0 0 24 24"><path d="M6 4.5v6.5a6 6 0 0012 0V4.5M6 8.5h3.5M14.5 8.5H18"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4.5 9.5 9 5M5 9.5h9.5a5 5 0 010 10H11"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="M15 14l4.5-4.5L15 5M19 9.5H9.5a5 5 0 000 10H13"/></symbol>
+  <symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+  <symbol id="i-open" viewBox="0 0 24 24"><path d="M3.5 7.5A1.5 1.5 0 015 6h4l2 2h8a1.5 1.5 0 011.5 1.5v8A1.5 1.5 0 0119 19H5a1.5 1.5 0 01-1.5-1.5z"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4h11l3.5 3.5V19a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></symbol>
+  <symbol id="i-cut" viewBox="0 0 24 24"><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/><path d="M8.5 16L18 4M15.5 16L6 4"/></symbol>
+  <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M3.5 15l4.5-4 4 3.5 3-2.5 5.5 4.5"/><circle cx="15.5" cy="9.5" r="1.4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 12.5h8L17 7"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="brand" aria-label="Skin cutter">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="7" width="24" height="18" rx="4"/></svg>
+    <span>Skin cutter</span>
+  </div>
+  <label class="name">
+    <span class="sr">Project name</span>
+    <input id="projName" value="laptop-skin" spellcheck="false" autocomplete="off" aria-label="Project name">
+  </label>
+  <div class="top-actions">
+    <button class="btn ghost" id="btnNew" title="New photo"><svg><use href="#i-photo"/></svg><span>New photo</span></button>
+    <button class="btn ghost" id="btnOpen" title="Open project (Ctrl+O)"><svg><use href="#i-open"/></svg><span>Open</span></button>
+    <button class="btn ghost" id="btnSave" title="Save project (Ctrl+S)" disabled><svg><use href="#i-save"/></svg><span>Save</span></button>
+    <button class="btn primary" id="btnExport" title="Export DXF (Ctrl+E)" disabled><svg><use href="#i-cut"/></svg><span>Export DXF</span></button>
+  </div>
+</header>
+
+<main class="work">
+  <nav class="tools" aria-label="Tools">
+    <button class="tool active" data-tool="select" title="Select: click a shape to turn its cut on or off (V)"><svg><use href="#i-select"/></svg></button>
+    <button class="tool" data-tool="pick" title="Pick: click inside a feature to outline it (W)"><svg><use href="#i-pick"/></svg></button>
+    <span class="tsep"></span>
+    <button class="tool" data-tool="rect" title="Rectangle: drag roughly around a rectangular edge (R)"><svg><use href="#i-rect"/></svg></button>
+    <button class="tool" data-tool="poly" title="Polygon: click the corners, Enter to finish (P)"><svg><use href="#i-poly"/></svg></button>
+    <button class="tool" data-tool="circle" title="Circle: drag from the centre (C)"><svg><use href="#i-circle"/></svg></button>
+    <span class="tsep"></span>
+    <button class="tool toggle on" id="btnSnap" aria-pressed="true" title="Snap drawn shapes to the photo's edges (S)"><svg><use href="#i-magnet"/></svg></button>
+    <span class="tgrow"></span>
+    <button class="tool" id="btnUndo" title="Undo (Ctrl+Z)" disabled><svg><use href="#i-undo"/></svg></button>
+    <button class="tool" id="btnRedo" title="Redo (Ctrl+Shift+Z)" disabled><svg><use href="#i-redo"/></svg></button>
+  </nav>
+
+  <section class="stage" id="stage">
+    <canvas id="cv" aria-label="Flattened photo with cut paths"></canvas>
+
+    <div class="empty" id="empty">
+      <div class="drop" id="drop">
+        <svg class="drop-art" viewBox="0 0 120 80" aria-hidden="true">
+          <rect x="18" y="12" width="84" height="56" rx="9"/>
+          <path d="M8 40h104M60 4v72M32 4v72M88 4v72M8 22h104M8 58h104" class="grid"/>
+        </svg>
+        <h1>Drop a photo of the laptop on the grid sheet</h1>
+        <p>The app finds the 1&Prime; grid, flattens the photo to true millimetres and outlines the edges for you.</p>
+        <div class="drop-actions">
+          <button class="btn primary" id="btnChoose"><svg><use href="#i-photo"/></svg><span>Choose photo</span></button>
+          <button class="btn ghost" id="btnOpen2"><svg><use href="#i-open"/></svg><span>Open a saved project</span></button>
+        </div>
+        <ul class="tips">
+          <li>Shoot from straight above, with the whole laptop and plenty of grid in frame.</li>
+          <li>Press the sheet flat against the laptop.</li>
+          <li>Use soft, even light. Glare hides edges, so skip the flash.</li>
+          <li>Turn the sheet 15–30° to the laptop if an edge keeps landing on a grid line.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="busy" id="busy" hidden>
+      <div class="busy-card" role="status" aria-live="polite">
+        <ol id="busySteps"></ol>
+      </div>
+    </div>
+
+    <div class="pickbar" id="pickbar" hidden>
+      <span id="pickInfo"></span>
+      <button class="btn ghost sm" id="pickSmaller" title="Smaller outline ([)">Smaller</button>
+      <button class="btn ghost sm" id="pickLarger" title="Larger outline (])">Larger</button>
+      <button class="btn primary sm" id="pickAdd" title="Add (Enter)">Add cut</button>
+    </div>
+
+    <div class="hud">
+      <div class="zoom">
+        <button class="hbtn" id="zoomOut" title="Zoom out (−)" aria-label="Zoom out">−</button>
+        <button class="hbtn zl" id="zoomFit" title="Fit to screen (F)"><span id="zoomLabel">100%</span></button>
+        <button class="hbtn" id="zoomIn" title="Zoom in (+)" aria-label="Zoom in">+</button>
+      </div>
+      <div class="hint" id="hint"></div>
+      <div class="coords" id="coords"></div>
+    </div>
+    <div class="tip" id="tip" hidden></div>
+  </section>
+
+  <aside class="panel" id="panel">
+    <section class="card" id="secPhoto">
+      <h2>Photo</h2>
+      <p class="quality" id="quality">No photo yet.</p>
+      <div class="seg" role="radiogroup" aria-label="Background">
+        <button data-view="photo" class="on" role="radio" aria-checked="true" title="Flattened photo (1)">Photo</button>
+        <button data-view="clean" role="radio" aria-checked="false" title="Grid lines removed (2)">No grid</button>
+        <button data-view="edges" role="radio" aria-checked="false" title="Edge strength (3)">Edges</button>
+      </div>
+      <label class="row">
+        <span>Dim photo</span>
+        <input type="range" id="dim" min="0" max="85" value="30">
+      </label>
+    </section>
+
+    <section class="card" id="secEdges">
+      <h2>Edges</h2>
+      <label class="row stack">
+        <span class="lbl"><span>Sensitivity</span><output id="sensOut">50</output></span>
+        <input type="range" id="sens" min="0" max="100" value="45">
+      </label>
+      <p class="note" id="sensNote">Higher shows fainter outlines.</p>
+      <div class="row">
+        <span>Snap reach</span>
+        <div class="seg small" role="radiogroup" aria-label="Snap reach">
+          <button data-reach="2" role="radio">2 mm</button>
+          <button data-reach="5" class="on" role="radio">5 mm</button>
+          <button data-reach="12" role="radio">12 mm</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="secOffset">
+      <h2>Offset</h2>
+      <div class="offset">
+        <input type="range" id="globalRange" min="-3" max="3" step="0.1" value="-0.5" aria-label="Global offset slider">
+        <label class="num"><input type="number" id="globalNum" step="0.1" value="-0.5" aria-label="Global offset in millimetres"><span>mm</span></label>
+      </div>
+      <p class="note">Negative keeps the vinyl inside every edge; positive lets it hang over. Holes grow or shrink to match.</p>
+    </section>
+
+    <section class="card grow" id="secShapes">
+      <h2><span>Cuts</span><span class="count" id="cutCount"></span></h2>
+      <div class="inspector" id="inspector" hidden></div>
+      <ul class="list" id="list" aria-label="Outlines"></ul>
+    </section>
+  </aside>
+</main>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<input type="file" id="filePhoto" accept="image/*" hidden>
+<input type="file" id="fileProj" accept=".vskin,.json,application/json" hidden>
+<!--JS-->
+</body>
+</html>
