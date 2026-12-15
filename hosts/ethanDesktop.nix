@@ -92,6 +92,7 @@
     ytdlp.enable = true;
     learnHarness.enable = true;
     typeBeat.enable = true;
+    taaaYukuRadar.enable = true;
     
     mangohud.enable = false;
   };
