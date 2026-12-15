@@ -36,7 +36,7 @@
           # Match connections originating from the mesh IPv4 range.
           @mesh {
             remote_ip 100.64.0.0/10
-            not remote_ip 100.115.92.0/23 #exclude the reserved ChromeOS subnet
+            not remote_ip 100.115.92.0/23 //exclude the reserved ChromeOS subnet
           }
 
           # Forward mesh connections to Vaultwarden.
